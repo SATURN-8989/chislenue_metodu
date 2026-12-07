@@ -25,14 +25,25 @@
 
 
 #3
+#import math
+
 #def relative_error(approx, exact):
 #    if exact == 0:
 #        return float('inf')
 #    return abs(approx - exact) / abs(exact)
-#for name, x, x_exact in pairs:
-#    print(f"{name}: {relative_error(x, x_exact):.6e}")
 
+#print("=== Задача 3. Функция relative_error ===")
+#print(f"1 (pi):  {relative_error(3.14, math.pi):.6e}")
+#print(f"2 (e):   {relative_error(2.718, math.e):.6e}")
+#print(f"3 (g):   {relative_error(9.8, 9.81):.6e}")
+#print(f"4 (1/3): {relative_error(0.333, 1 / 3):.6e}")
 #print(f"Проверка нуля: {relative_error(0.1, 0)}")
+
+#print(
+#    "\nВывод: функция relative_error корректно вычисляет относительную погрешность для всех пар\n"
+#    "из первой задачи, а при передаче exact = 0 возвращает float('inf') вместо ошибки ZeroDivisionError."
+#)
+
 
 
 #4
@@ -107,5 +118,9 @@ rels_b = (ds_b / s_exact) * 100
 print(f"Эталон:  {s_exact:.16f}")
 print(f"Вариант (а): S = {s_float:.16f}, ΔS = {ds_a:.2e}, δS = {rels_a:.2e}%")
 print(f"Вариант (б): S = {s_round:.6f},  ΔS = {ds_b:.6f}, δS = {rels_b:.4f}%")
-print(f"Ошибка варианта (б) больше в {ds_b / ds_a:.2e} раз")
 
+if ds_a > 0:
+    print(f"Ошибка варианта (б) больше в {ds_b / ds_a:.2e} раз")
+else:
+    print("Ошибка варианта (а) равна 0 (совпала с эталоном), ошибка варианта (б) существенно больше")
+print("Вывод: промежуточные вычисления нужно вести с максимальной точностью а округлять только итоговый ответ")

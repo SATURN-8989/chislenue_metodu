@@ -34,14 +34,17 @@
 
 #3
 #import numpy as np
-
 #err32 = abs(float(np.float32(0.1)) - 0.1)
 #err64 = abs(float(np.float64(0.1)) - 0.1)
-#ratio = err32 / err64
 
 #print("float32 ошибка (repr):", repr(err32), f"| {err32:.20e}")
 #print("float64 ошибка (repr):", repr(err64), f"| {err64:.20e}")
-#print(f"Ошибка float32 больше ошибки float64 в {ratio:.2e} раз")
+
+#if err64 > 0:
+#    print(f"Ошибка float32 больше ошибки float64 в {err32 / err64:.2e} раз")
+#else:
+#    print("Ошибка float64 равна 0 (полностью совпала с float Python), поэтому ошибка float32 бесконечно больше.")
+
 #print(
 #    "Вывод: float32 допустим в нейросетях, компьютерной графике и обработке больших массивов данных,\n"
 #    "где критичны скорость и экономия памяти, а небольшая погрешность не влияет на итоговый результат.\n"
